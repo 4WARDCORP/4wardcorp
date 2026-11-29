@@ -48,12 +48,16 @@ Orden en la página (igual al del menú). **"Escena" = una pantalla completa con
 | 2 | `operaciones` | Operaciones | 2 | `200` (`.operaciones-sequence`) | `makeSpotSequence()` |
 | 3 | `crecimiento` | Crecimiento | 2 | `200` (`.crecimiento-sequence`) | `makeSimpleSequence()` |
 | 4 | `ia` | IA | 6 | `600` (`.ia-sequence`) | en línea, en el `scroll` |
-| 5 | `experiencia` | Experiencia | 5 | `500` (valor base) | en línea, en el `scroll` |
-| 6 | `ecosistema` | Ecosistema | 2 | `200` (`.ecosistema-sequence`) | `makeSpotSequence()` |
+| 5 | `claude` | Claude | 2 | `200` (`.nx-sequence`) | `makeSimpleSequence()` (`.simple-sequence`) |
+| 6 | `casos` | Casos | 2 | `200` (`.nx-sequence`) | `makeSimpleSequence()` (`.simple-sequence`) |
+| 7 | `experiencia` | Experiencia | 5 | `500` (valor base) | en línea, en el `scroll` |
+| 8 | `impacto` | Impacto | 2 | `200` (`.nx-sequence`) | `makeSimpleSequence()` (`.simple-sequence`) |
+| 9 | `ecosistema` | Ecosistema | 2 | `200` (`.ecosistema-sequence`) | `makeSpotSequence()` |
+| 10 | `equipo` | Equipo | 2 | `200` (`.nx-sequence`) | `makeSimpleSequence()` (`.simple-sequence`) |
 | — | (pie) | — | 1 | `calc(var(--vh) * 100)` (pantalla completa) | — |
 
 \* "Inicio" solo aparece en el menú del celular; en escritorio se regresa con el logo (§5).
-Todas las alturas de sección son `calc(var(--vh) * N + var(--extra))`. **Paradas totales al recorrer con Av Pág: 24** (1 + 22 escenas + pie).
+Todas las alturas de sección son `calc(var(--vh) * N + var(--extra))`. **Paradas totales al recorrer con Av Pág: 32** (1 + 30 escenas + pie). Eran 24 antes de agregar Claude, Casos, Impacto y Equipo (2 escenas cada una).
 
 **Contenido por escena** (la escena 0 es siempre el título sobre fondo blanco, salvo en Experiencia, que usa fondo negro):
 
@@ -63,7 +67,11 @@ Todas las alturas de sección son `calc(var(--vh) * N + var(--extra))`. **Parada
 | Operaciones | 1 Mapa `dominio.jpg` con las 4 regiones a la vista (Norte, Bajío, Centro y Sur), rutas desde Centro y 4 tarjetas |
 | Crecimiento | 1 Tres tarjetas: Representación Comercial (c1), Integración de Soluciones (c2), Comercialización Tech (c3) |
 | IA | 1 Introducción (ia-hero) · 2 Diagrama "Cómo trabaja la IA en tu día a día" · 3 Seis frentes en una pantalla (6 tarjetas con ícono, imagen ia-01…ia-06 y 3 viñetas) · 4 Desarrollos 4ward · 5 Nuestro proceso es simple (con el botón del formulario) |
+| Claude | 1 Texto, 3 tarjetas con contador (Consultoría, Implementación, Operación), bloque "Formación" (con lugar para 3 insignias, oculto) y nota de marca "Claude es una marca de Anthropic, PBC." |
+| Casos | 1 Tres tarjetas de clientes con etiqueta "Cliente · nombre" (Sistem, Zaresa, Engramex) |
 | Experiencia | 1 Movilidad · SICE (p1) · 2 Suministro · Vista Alegre (p2) · 3 Seguridad · NUCTECH (p3) · 4 Conectividad · ENTELAR (p4) |
+| Impacto | 1 Texto (laboratorios de IA en una primaria rural) y tarjeta "Cómo protegemos a los niños" con 3 viñetas. Sin fotos de niños ni nombre de la escuela |
+| Equipo | 1 Cinco tarjetas con nombre y puesto, sin foto |
 | Ecosistema | 1 Maqueta `ecosistema.jpg` con todo a la vista: Capa de IA (cubo central, origen de las rutas), SICE, Vista Alegre, NUCTECH (2 puntos: puerto y tren) y ENTELAR, con sus 4 tarjetas |
 
 **Experiencia tiene dos vistas** en el HTML: `.pilares-mobile-view` (celular: fondo y texto por escena) y `.pilares-desktop-view` (escritorio: 4 cuadros que entran desde sus esquinas con la clase `.is-in`, uno por escena). El nombre "pilares" es histórico: la sección se llamaba Pilares.
@@ -105,7 +113,7 @@ Todas las alturas de sección son `calc(var(--vh) * N + var(--extra))`. **Parada
 | Motor | Secciones | Particularidades |
 |---|---|---|
 | En línea dentro del `scroll` | Dilema, IA, Experiencia | El número de escenas sale de la cantidad de `.seq-bg`. **Experiencia tiene el máximo en la constante `PILARES_ULTIMA_ESCENA` (4)** y además activa los cuadros de escritorio (`.is-in` cuando `escena ≥ cuadro + 1`). |
-| `makeSimpleSequence(section, track)` | Crecimiento | Fondos y texto por escena; escribe `data-scene`. |
+| `makeSimpleSequence(section, track)` | Crecimiento, Claude, Casos, Impacto, Equipo | Fondos y texto por escena; escribe `data-scene`. Las secciones con la clase `.simple-sequence` se conectan solas (`simplesScroll` en `script.js` §4.3): para otra sección igual basta con copiar el HTML de una de ellas. |
 | `makeSpotSequence(section, track)` | Operaciones, Ecosistema | Puntos sobre una imagen (ver abajo). Solo hay 2 fondos: el blanco (escena 0) y la imagen (escenas 1 en adelante). |
 
 **Puntos sobre imagen (`makeSpotSequence`)**
@@ -128,6 +136,7 @@ Todas las alturas de sección son `calc(var(--vh) * N + var(--extra))`. **Parada
   - Aparición escalonada con `--delay`: etiqueta de IA, SICE (0.6 s), Vista Alegre (0.9 s), NUCTECH (1.2 s) y ENTELAR (1.5 s); cada tarjeta y su línea usan el mismo retraso.
   - **Celular:** nombres al lado de su punto, hacia afuera de la maqueta para que no se junten alrededor del cubo (SICE y ENTELAR a la izquierda, Vista Alegre a la derecha, NUCTECH abajo, Capa de IA arriba del cubo), y lista `.op-list` con textos cortos (versión resumida de las tarjetas). Maqueta y lista se acomodan con `fitMobile()`; en pantallas de 720 px de alto o menos la lista además usa letra más chica.
 - **IA, escena 3 (seis frentes):** las 6 tarjetas `.ia-frente` (3 × 2 en escritorio, 1 columna en celular) empiezan apagadas (opacidad y brillo bajos) y se encienden en ola cuando `#ia` tiene `data-scene="3"`: cada encendido dura 2 s (pulso de luz vino `iaEncendido`, borde y ícono vino) y la siguiente tarjeta empieza 0.5 s después (`--t` = 0.2 s + `--i` × 0.5 s). Sin número: el orden no importa. Ícono de línea `.ia-frente-ico` (SVG en el HTML, mismo trazo que el diagrama). En laptops bajas (alto ≤ 720 px) el ícono va al lado del título; en celular solo se ven el título y la primera viñeta.
+- **Claude, Casos, Impacto y Equipo (piezas `.nx-*`, `styles.css` §10b):** escena 0 = etiqueta `.ia-kicker-dark`, título y eslogan (`.seq-desc`) sobre blanco; escena 1 = contenido sobre `.nx-bg` (negro con brillo vino; cuando haya imagen, se le pone `background-image`). Las tarjetas `.nx-card` empiezan apagadas y se encienden en ola con `data-scene="1"` (mismo pulso `iaEncendido` y tiempos que Desarrollos: `--t` = 0.2 s + 0.5 s por posición; 0.3 s en las 5 de Equipo). En celular, Equipo es una lista de renglones (nombre a la izquierda, puesto a la derecha).
 - **IA, escenas 4 y 5 (Desarrollos y Proceso):** el mismo encendido en ola, con 3 elementos (`--i` 0–2). Con `data-scene="4"` se encienden las tarjetas `.ia-case` (pulso `iaEncendido`, borde vino e ícono `.ia-case-ico` con fondo vino; el ícono reemplaza al número porque las tarjetas no tienen orden; en celular va al lado del título). Con `data-scene="5"` se encienden los pasos `.ia-step`: suben opacidad y brillo, el número `.ia-num` brilla y una línea vino (`.ia-step::after`) recorre el borde inferior. Los números de los pasos se conservan porque sí indican la secuencia. Fuera de su escena, tarjetas y pasos vuelven a quedar apagados.
 - **Acomodo en celular (`fitMobile()`, Operaciones y Ecosistema):** la imagen vertical tiene fondo negro arriba y abajo; el atributo `data-contenido="arriba abajo"` del lienzo indica qué parte del alto tiene contenido (Operaciones `0.28 0.68`, Ecosistema `0.22 0.76`). Con eso, el alto de pantalla (`screenH()`) y el alto real de la lista, el JS centra imagen + lista entre el menú (84 px) y el borde inferior (24 px), con 18 px de separación. Escribe en la `<section>` `--map-shift` (desplazamiento del lienzo), `--map-scale` (reducción, solo si no cabe; mínimo 0.6 y máximo 1, o **0.93 en Ecosistema** para que las etiquetas de las orillas —Vista Alegre, Entelar— no se salgan de la pantalla cuando la lista es corta, como en inglés; desde el borde superior; por eso `drawRoutes()` y `drawLines()` miden el lienzo con `offsetWidth/offsetHeight`, su tamaño de diseño, y no con `getBoundingClientRect()`, que ya incluye la reducción) y `--cap-pad` (espacio bajo la lista). El CSS de celular tiene valores fijos de respaldo por si el JS no corre. Se recalcula al cambiar el tamaño, al cargar y cuando termina de cargar la letra. En escritorio no hace nada.
 - Las tarjetas (`.eco-card`) están en las esquinas (`.c-tl`, `.c-tr`, `.c-bl`, `.c-br`) y una línea SVG las une a su punto:
@@ -147,7 +156,7 @@ Todas las alturas de sección son `calc(var(--vh) * N + var(--extra))`. **Parada
    - **Spot:** agregar el `.op-spot` con su `data-scene` y sus 4 coordenadas.
    - **Ecosistema:** además, su `.eco-card` y su `<line>`.
 6. Actualizar los comentarios con el mapa de escenas en `index.html` y la tabla del §2 de este documento.
-7. Probar el recorrido completo con Av Pág: el número de paradas debe cambiar exactamente en las escenas agregadas o quitadas (hoy son 24).
+7. Probar el recorrido completo con Av Pág: el número de paradas debe cambiar exactamente en las escenas agregadas o quitadas (hoy son 32).
 
 ### 3.5 Botones dentro de una escena
 
@@ -188,12 +197,14 @@ Todas las alturas de sección son `calc(var(--vh) * N + var(--extra))`. **Parada
 
 | Clase | Cuándo | Efecto |
 |---|---|---|
-| (ninguna) | `scrollY ≤ 50` | Logo grande a color en la portada; en escritorio, menú de 3 + 3 enlaces |
+| (ninguna) | `scrollY ≤ 50` | Logo grande a color en la portada; en escritorio, menú de 5 + 5 enlaces (en celular, 5 girados de cada lado) |
 | `.is-scrolled` | `scrollY > 50` | Píldora arriba; logo blanco pequeño |
 | `.is-shrunk` | Celular: siempre que hay `.is-scrolled`. Escritorio: mientras se desplaza después de la portada (se quita 400 ms después de dejar de moverse). | Píldora mínima: enlaces ocultos y sin clics |
-| `.mobile-menu-open` | Celular: al tocar el logo | Menú vertical con "Inicio" + 6 secciones + renglón ES / EN |
+| `.mobile-menu-open` | Celular: al tocar el logo | Menú vertical con "Inicio" + 10 secciones + renglón ES / EN (el espacio entre renglones y el alto de la píldora dependen del alto de pantalla) |
 
 **Selector de idioma** (§15): `.lang-switch` en escritorio, arriba a la derecha (portada: `top: 88px`, bajo la fila de enlaces; con `.is-scrolled`: `top: 40px`, a la altura de la píldora; se oculta con `.is-shrunk` y, entre 769 y 1199 px, con `.is-scrolled`, porque no cabe junto a la píldora). En celular se ve solo en la portada; después, `.lang-switch-m` dentro del menú vertical.
+
+**Menú de 5 + 5 (desde 28-nov-2026):** izquierda Dilema, Operaciones, Crecimiento, IA y Claude; derecha Casos, Experiencia, Impacto, Ecosistema y Equipo. Con `.is-scrolled`, cada grupo se pega al logo por su orilla interior (`translate(±100 %)` desde `50 % ∓ 34px`), así que no importa el largo de cada idioma; la píldora mide 920 px (720 px entre 769 y 1023 px, con letra más chica).
 
 **Enlaces del menú:**
 - Cada enlace llama a `saltarA(top)` con el inicio exacto de su sección: fundido a negro, salto directo y fundido de regreso (los mismos tiempos que `volverInicio()`, abajo). No se usa desplazamiento suave porque recorría a toda velocidad todas las escenas intermedias.
@@ -233,7 +244,7 @@ Otros colores que se repiten sin variable: `#a51a2e` (vino al pasar el cursor), 
 
 | Componente | Clases principales |
 |---|---|
-| Base / utilidades | `.edge-title` (títulos grandes en mayúsculas), `.hero-footer-title` ("4WARD SOLUTIONS"), `.text-dark`, `.text-light`, `.seq-desc` (párrafo de escena) |
+| Base / utilidades | `.edge-title` (títulos grandes en mayúsculas), `.hero-footer-title` ("4WARD SOLUTIONS"), `.text-dark`, `.text-light`, `.seq-desc` (párrafo de escena), `.sr-only` (texto que no se ve, solo para lectores de pantalla y buscadores) |
 | Pantalla de carga | `#preloader`, `.quadrant`, `.q-tl/.q-tr/.q-bl/.q-br`, `.loaded` |
 | Menú | `.morph-container`, `.pill-bg`, `.brand-logo-wrapper`, `.logo-color`, `.logo-white`, `.nav-links`, `.nav-left`, `.nav-right`, `.mobile-menu-content`, `.menu-inicio`, estados del §5; idioma: `.lang-switch`, `.lang-switch-m`, `.lang-actual` (idioma de la página), `.lang-sep` |
 | Portada | `.hero-section`, `.hero-slider`, `.slide`(`.active`), `.hero-bg-overlay-light`, `.hero-bottom-text`, `.scroll-indicator` |
@@ -241,7 +252,8 @@ Otros colores que se repiten sin variable: `#a51a2e` (vino al pasar el cursor), 
 | Dilema | Solo clases comunes |
 | Operaciones / Ecosistema | `.op-stage`, `.eco-stage`, `.eco-img`, `.op-shade`, `.op-spots`, `.op-spot`, `.eco-dot`, `.op-name`, `.op-card`, `.op-num`, `.op-side-r/-l/-b`, `.op-cap`, `.op-hub` (Centro, origen de las rutas), `.op-routes`, `.op-route`, `.op-list` (lista del celular), `.eco-ia-label` (etiqueta "Capa de IA"), `.eco-lines`, `.eco-card`, `.eco-card-ia`, `.c-tl/-tr/-bl/-br`, `.spot-extra` (punto sin nombre), `.spot-core` (cubo de IA) |
 | Crecimiento | `.crec-scene`, `.crec-b-grid`, `.crec-b-card` |
-| IA | `.ia-kicker`(`-dark`), `.ia-num`, `.ia-intro`, `.ia-intro-sub`, `.ia-overlay`, seis frentes: `.ia-frentes`, `.ia-frentes-bg`, `.ia-frentes-grid`, `.ia-frente`, `.ia-frente-ico`; diagrama: `.ia-diag`, `.ia-diag-bg`, `.diag-flow`, `.flow-step`(`.is-core`), `.flow-conn`, `.flow-ico`, `.flow-num`, `.ia-diag-msg`; escenas 4–5: `.casos-item`, `.casos-bg`, `.casos-bg-2`, `.ia-cases`, `.v-a`, `.ia-case`, `.ia-case-ico`, `.ia-process-block`, `.ia-process-img`, `.ia-process-content`, `.ia-steps`, `.ia-step`, `.role`, `.role-client`, `.role-4w`, `.proceso-cta` |
+| IA | `.ia-kicker`(`-dark`), `.ia-num`, `.ia-intro`, `.ia-intro-sub`, `.ia-overlay`, seis frentes: `.ia-frentes`, `.ia-frentes-bg`, `.ia-frentes-grid`, `.ia-frente`, `.ia-frente-ico`; diagrama: `.ia-diag`, `.ia-diag-bg`, `.diag-flow`, `.flow-step`(`.is-core`), `.flow-conn`, `.flow-ico`, `.flow-num`, `.ia-diag-msg`; escenas 4–5: `.casos-item`, `.casos-bg`, `.casos-bg-2`, `.ia-cases`, `.v-a`, `.ia-case`, `.ia-case-ico`, `.ia-process-block`, `.ia-process-img`, `.ia-process-content`, `.ia-steps`, `.ia-step`, `.role`, `.role-client`, `.role-4w`, `.role-txt` (texto del paso: en el HTML empieza en minúscula para que se lea "Tú nos cuentas…"; en pantalla `::first-letter` lo pone en mayúscula), `.proceso-cta` |
+| Claude, Casos, Impacto y Equipo | `.simple-sequence` (motor), `.nx-sequence`, `.nx-bg`, `.nx-scene`, `.nx-wrap`, `.nx-lead`, `.nx-grid`(`-3`, `-5`), `.nx-card`, `.nx-formacion`, `.nx-insignias` (oculto con `hidden` hasta tener las imágenes), `.nx-nota`, `.nx-cols`, `.nx-proteccion`, `.nx-lista`, `.nx-persona` |
 | Experiencia | `.pilares-mobile-view`, `.pilares-desktop-view`, `.quadrant-card`(`.is-in`), `.q-top-left/-right`, `.q-bottom-left/-right`, `.quadrant-content`, `.ally-tag`, `.sector-title`, `.sector-title-m`, `.z-background` |
 | Pie | `.footer-reveal`, `.footer-content`, `.footer-info`, `.footer-contact`, `.footer-legal`, `.footer-cta` |
 | Botón general | `.cta-btn` (vino con flecha →) |
@@ -263,6 +275,7 @@ Otros colores que se repiten sin variable: `#a51a2e` (vino al pasar el cursor), 
 | `min-width: 769px and min-height: 821px` | Escritorio normal: versión compacta del bloque de Proceso |
 | `max-width: 768px and max-height: 720px` | Celular chico (tipo iPhone SE, 375×667) |
 | `min-width: 769px and max-height: 700px` | Escritorio muy bajo: título de Proceso más chico; cuadros de arriba de Pilares bajan 64 px |
+| `769px – 1023px` | Menú de 5 + 5 con letra y espacios más chicos (píldora de 720 px) |
 | `769px – 1279px` | Tarjeta de Sur del mapa de Operaciones debajo de su punto |
 | `min-width: 769px and max-height: 620px` | Mapa y maqueta más chicos, debajo del menú; tarjetas de Ecosistema a los lados de la maqueta |
 | Celular en horizontal | No es un `@media`: el script del `<head>` lo dibuja como laptop de 1280 px (§4) |
@@ -408,7 +421,7 @@ Casos conocidos:
 ## 11. Cómo probar
 
 **Revisión manual mínima de cada cambio:**
-1. Recorrer el sitio completo con Av Pág en escritorio. Deben ser 24 paradas; ningún texto debe quedar cortado ni debajo del menú, y cada escena debe cambiar con su transición.
+1. Recorrer el sitio completo con Av Pág en escritorio. Deben ser 32 paradas; ningún texto debe quedar cortado ni debajo del menú, y cada escena debe cambiar con su transición.
 2. Lo mismo en un celular, o en el emulador del navegador con los tamaños del README.
 3. Menú: cada enlace lleva al inicio exacto de su sección. Probar también el logo, "Inicio" y el botón ↑.
 4. Formulario: abrir, validar vacío, cerrar con Esc y con la ×; en celular no debe hacer zoom al escribir.
@@ -456,7 +469,7 @@ Ninguno de estos puntos afecta lo que hoy ve el visitante, salvo donde se indica
 
 ## 13. Lineamientos de diseño y contenido
 
-- **Transiciones:** los cambios entre pantallas se ven como escenas fijas (fundido de fondo y texto que sube), no como desplazamiento de página. Si se agrega contenido, se agrega como escena de una sección existente.
+- **Transiciones:** los cambios entre pantallas se ven como escenas fijas (fundido de fondo y texto que sube), no como desplazamiento de página. Si se agrega contenido, se agrega como escena de una sección existente o como sección nueva con el mismo patrón (por ejemplo, `.simple-sequence` de 2 escenas, §3.3).
 - **Escritorio y celular:** todo cambio se hace y se revisa en los dos.
 - **Color:** negro, blanco y un solo acento vino (`--brand`).
 - **Tipografía:** Space Grotesk; títulos en mayúsculas con letras juntas.
@@ -468,6 +481,9 @@ Ninguno de estos puntos afecta lo que hoy ve el visitante, salvo donde se indica
 - **Textos:** español de México, en voz de 4ward (primera persona del plural) y tuteando al visitante.
 - **Textos en inglés:** inglés de EE. UU., interpretado y no traducido palabra por palabra, directo para un público ejecutivo; la misma voz ("we", hablándole de "you" al visitante). No cambian los nombres propios (SICE, Vista Alegre, NUCTECH, ENTELAR, "Agile Titan", ComprasMX, Bajío) ni la razón social, el domicilio o el correo.
 - **Datos:** no se publican cifras, clientes ni alianzas sin confirmación de 4ward.
+- **Marca:** "4ward" en todo el texto; la razón social "4Ward Solutions, S.A. de C.V." solo en textos legales (pie, aviso de privacidad y consentimiento del formulario). El título de la portada, el logo y la pestaña conservan "4ward Solutions".
+- **Claude y Anthropic:** no se usa la palabra "partner" junto a Anthropic o Claude, ni logotipos de Anthropic o de Claude. La sección Claude lleva la nota "Claude es una marca de Anthropic, PBC." / "Claude is a trademark of Anthropic, PBC.".
+- **Personas:** las secciones nuevas no llevan fotografías de personas; Impacto no lleva fotos de niños ni el nombre de la escuela.
 
 ## 14. Seguridad: servidor, tipografía y metadatos
 

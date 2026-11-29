@@ -18,7 +18,7 @@ Sitio de una sola página de **4Ward Solutions, S.A. de C.V.**, en español y en
 
 ```
 .
-├── index.html                 Página única: portada, 6 secciones, pie, formulario
+├── index.html                 Página única: portada, 10 secciones, pie, formulario
 ├── styles.css                 Todos los estilos (sin preprocesador)
 ├── script.js                  Escenas, menú, regreso al inicio y formulario
 ├── enviar.php                 Recibe el formulario y lo envía por correo (solo en Hostinger)

@@ -15,6 +15,25 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). L
 
 ---
 
+## Sin publicar
+
+### Agregado
+- **Sección Claude** (`#claude`, después de IA): "Construido sobre Claude", texto, 3 tarjetas (Consultoría, Implementación, Operación), bloque "Formación" y nota "Claude es una marca de Anthropic, PBC.". El lugar para 3 insignias con enlace está listo en el HTML, oculto con `hidden` hasta tener las imágenes.
+- **Sección Casos** (`#casos`): "Claude en producción", 3 clientes (Sistem, Zaresa, Engramex) con etiqueta "Cliente · nombre".
+- **Sección Impacto** (`#impacto`, después de Experiencia): "IA para la educación rural", texto y tarjeta "Cómo protegemos a los niños" (supervisión, transparencia, filtros). Sin fotos de niños ni nombre de la escuela.
+- **Sección Equipo** (`#equipo`, antes del pie): 5 tarjetas con nombre y puesto, sin foto.
+- Las 4 secciones usan el motor de Crecimiento (`makeSimpleSequence`, clase `.simple-sequence`): 2 escenas cada una, título sobre blanco y contenido sobre negro, con las tarjetas encendiéndose en ola. Paradas con Av Pág: de 24 a 32. Todo en español y en inglés.
+
+### Cambiado
+- **Menú:** 5 + 5 enlaces (se agregan Claude, Casos, Impacto y Equipo). En escritorio cada grupo se pega al logo; píldora de 920 px (720 px entre 769 y 1023 px). En la portada del celular, 5 enlaces girados por lado con letra más chica; el menú vertical ajusta su espaciado al alto de la pantalla.
+- **Pie legal:** "Copyright © 2026 4ward corp. All rights reserved." → "Copyright © 2026 4Ward Solutions, S.A. de C.V. Todos los derechos reservados." (en inglés, "All rights reserved.").
+- **Consentimiento del formulario:** usa la razón social completa ("4Ward Solutions, S.A. de C.V.").
+
+### Corregido
+- **"Cómo trabajamos" (IA, escena 5):** el texto de cada paso se leía pegado a su etiqueta ("TúNos cuentas…") en buscadores, lectores de pantalla y al copiar. Ahora se lee "Tú nos cuentas…" / "4ward: lo mapeamos…" (`.role-txt`, `.sr-only`); en pantalla se ve igual que antes.
+
+---
+
 ## [20261127b] — 2026-11-27 · commit `3ece6a0`
 
 ### Corregido

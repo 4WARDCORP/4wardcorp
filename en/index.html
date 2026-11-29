@@ -66,6 +66,8 @@
             <a href="#dilema">Why 4ward</a>
             <a href="#operaciones">Operations</a>
             <a href="#crecimiento">Growth</a>
+            <a href="#ia">AI</a>
+            <a href="#claude">Claude</a>
         </nav>
         
         <!-- CONTENEDOR MULTI-LOGO -->
@@ -77,9 +79,11 @@
         </div>
 
         <nav class="nav-links nav-right">
-            <a href="#ia">AI</a>
+            <a href="#casos">Cases</a>
             <a href="#experiencia">Experience</a>
+            <a href="#impacto">Impact</a>
             <a href="#ecosistema">Ecosystem</a>
+            <a href="#equipo">Team</a>
         </nav>
 
         <!-- IDIOMA: ES / EN (script.js §9 guarda la elección). En celular va dentro del menú vertical. Página en inglés (en/index.html): textos en DOCUMENTACION.md §15 -->
@@ -93,8 +97,12 @@
             <a href="#operaciones">Operations</a>
             <a href="#crecimiento">Growth</a>
             <a href="#ia">AI</a>
+            <a href="#claude">Claude</a>
+            <a href="#casos">Cases</a>
             <a href="#experiencia">Experience</a>
+            <a href="#impacto">Impact</a>
             <a href="#ecosistema">Ecosystem</a>
+            <a href="#equipo">Team</a>
             <div class="lang-switch-m" role="group" aria-label="Language"><a href="../" hreflang="es" lang="es" data-lang="es" aria-label="Versión en español">ES</a><span class="lang-sep" aria-hidden="true">/</span><span class="lang-actual" aria-current="true">EN</span></div>
         </nav>
     </div>
@@ -400,18 +408,18 @@
                                 <ol class="ia-steps">
                                     <li class="ia-step">
                                         <div class="ia-step-head"><span class="ia-num">01</span><h4>Assessment</h4></div>
-                                        <p><span class="role role-client">You</span>Tell us which process eats up the most time or causes the most errors, and share real examples.</p>
-                                        <p><span class="role role-4w">4ward</span>We map it, pinpoint where AI will have the most impact and propose a scope and expected benefit.</p>
+                                        <p><span class="role role-client">You </span><span class="role-txt">tell us which process eats up the most time or causes the most errors, and share real examples.</span></p>
+                                        <p><span class="role role-4w">4ward<span class="sr-only">:</span> </span><span class="role-txt">we map it, pinpoint where AI will have the most impact and propose a scope and expected benefit.</span></p>
                                     </li>
                                     <li class="ia-step">
                                         <div class="ia-step-head"><span class="ia-num">02</span><h4>Pilot</h4></div>
-                                        <p><span class="role role-client">You</span>Validate the results with your team.</p>
-                                        <p><span class="role role-4w">4ward</span>We build a focused agent on your real data and measure the before and after.</p>
+                                        <p><span class="role role-client">You </span><span class="role-txt">validate the results with your team.</span></p>
+                                        <p><span class="role role-4w">4ward<span class="sr-only">:</span> </span><span class="role-txt">we build a focused agent on your real data and measure the before and after.</span></p>
                                     </li>
                                     <li class="ia-step">
                                         <div class="ia-step-head"><span class="ia-num">03</span><h4>Go-live</h4></div>
-                                        <p><span class="role role-client">You</span>Use it day to day.</p>
-                                        <p><span class="role role-4w">4ward</span>We integrate it with your systems, support it and fine-tune it as you use it.</p>
+                                        <p><span class="role role-client">You </span><span class="role-txt">use it day to day.</span></p>
+                                        <p><span class="role role-4w">4ward<span class="sr-only">:</span> </span><span class="role-txt">we integrate it with your systems, support it and fine-tune it as you use it.</span></p>
                                     </li>
                                 </ol>
                                 <div class="proceso-cta">
@@ -426,7 +434,76 @@
         </section>
 
 
-        <!-- 5. EXPERIENCIA (escenas fijas: título y 4 sectores; vista de celular y vista de escritorio.
+        <!-- 5. CLAUDE (2 escenas: título y tecnología con 3 tarjetas, formación y nota de marca) -->
+        <section id="claude" class="sticky-sequence simple-sequence nx-sequence claude-sequence" data-scene="0">
+            <div class="snap-grid">
+                <div class="snap-point"></div><div class="snap-point"></div>
+            </div>
+            <div class="sticky-container">
+                <div class="seq-bg active" style="background-color: var(--bg-white);"></div>
+                <div class="seq-bg nx-bg"></div>
+
+                <div class="text-slider-mask">
+                    <div class="text-slider-track">
+                        <div class="text-slider-item">
+                            <p class="ia-kicker ia-kicker-dark">Technology</p>
+                            <h2 class="edge-title text-dark">Built on Claude</h2>
+                            <p class="seq-desc">Claude reasons. We put it to work in your operation.</p>
+                        </div>
+                        <div class="text-slider-item nx-scene">
+                            <div class="nx-wrap">
+                                <p class="nx-lead">Everything we build runs on Claude, the AI model from Anthropic. We chose it for its ability to analyze long documents, reason through technical information and handle sensitive data reliably.</p>
+                                <div class="nx-grid nx-grid-3">
+                                    <article class="nx-card"><span class="ia-num">01 / 03</span><h3>Consulting</h3><p>We pinpoint where Claude delivers measurable value in your operation.</p></article>
+                                    <article class="nx-card"><span class="ia-num">02 / 03</span><h3>Implementation</h3><p>We integrate Claude with your systems: custom ERPs, Microsoft Teams and procurement platforms.</p></article>
+                                    <article class="nx-card"><span class="ia-num">03 / 03</span><h3>Operations</h3><p>We run, monitor and improve the solution with you, in production.</p></article>
+                                </div>
+                                <div class="nx-formacion">
+                                    <p class="ally-tag">Training</p>
+                                    <p>Roberto P. Vertti, Head of Business Development, completed the Claude 101, Claude Code and Claude Cowork courses at Claude Academy.</p>
+                                    <!-- INSIGNIAS (pendientes): quitar "hidden" y poner 3 enlaces así:
+                                         <a href="URL-DE-LA-INSIGNIA" target="_blank" rel="noopener"><img src="../img/insignia-1.png" alt="Claude 101" width="72" height="72"></a> -->
+                                    <div class="nx-insignias" aria-label="Claude Academy badges" hidden></div>
+                                </div>
+                                <p class="nx-nota">Claude is a trademark of Anthropic, PBC.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. CASOS (2 escenas: título y 3 clientes) -->
+        <section id="casos" class="sticky-sequence simple-sequence nx-sequence casos-sequence" data-scene="0">
+            <div class="snap-grid">
+                <div class="snap-point"></div><div class="snap-point"></div>
+            </div>
+            <div class="sticky-container">
+                <div class="seq-bg active" style="background-color: var(--bg-white);"></div>
+                <div class="seq-bg nx-bg"></div>
+
+                <div class="text-slider-mask">
+                    <div class="text-slider-track">
+                        <div class="text-slider-item">
+                            <p class="ia-kicker ia-kicker-dark">Client implementations</p>
+                            <h2 class="edge-title text-dark">Claude in production</h2>
+                            <p class="seq-desc">These aren't lab pilots. They're processes already running.</p>
+                        </div>
+                        <div class="text-slider-item nx-scene">
+                            <div class="nx-wrap">
+                                <div class="nx-grid nx-grid-3">
+                                    <article class="nx-card"><p class="ally-tag">Client · Sistem</p><h3>Federal and state tenders</h3><p>Tender monitoring and analysis, with a Go/No-Go recommendation.</p></article>
+                                    <article class="nx-card"><p class="ally-tag">Client · Zaresa</p><h3>Custom ERP integration</h3><p>Tracking of inventory, invoices, orders and quotes, with a real-time dashboard for decisions and cash flow.</p></article>
+                                    <article class="nx-card"><p class="ally-tag">Client · Engramex</p><h3>Production control</h3><p>Metal parts production, deviation detection and financial reconciliations, integrated with Microsoft Teams.</p></article>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. EXPERIENCIA (escenas fijas: título y 4 sectores; vista de celular y vista de escritorio.
              Los ids y clases "pilares" conservan el nombre anterior de la sección) -->
         <section id="experiencia" class="sticky-sequence">
             <div class="snap-grid">
@@ -515,7 +592,41 @@
             </div>
         </section>
 
-        <!-- 6. ECOSISTEMA (2 escenas fijas: título y maqueta con las 4 alianzas a la vista, unidas desde la capa de IA) -->
+        <!-- 8. IMPACTO (2 escenas: título y laboratorios de IA en una primaria rural, con medidas de protección) -->
+        <section id="impacto" class="sticky-sequence simple-sequence nx-sequence impacto-sequence" data-scene="0">
+            <div class="snap-grid">
+                <div class="snap-point"></div><div class="snap-point"></div>
+            </div>
+            <div class="sticky-container">
+                <div class="seq-bg active" style="background-color: var(--bg-white);"></div>
+                <div class="seq-bg nx-bg"></div>
+
+                <div class="text-slider-mask">
+                    <div class="text-slider-track">
+                        <div class="text-slider-item">
+                            <p class="ia-kicker ia-kicker-dark">Social impact · Nonprofit</p>
+                            <h2 class="edge-title text-dark">AI for rural education</h2>
+                            <p class="seq-desc">Technology shouldn't depend on your zip code.</p>
+                        </div>
+                        <div class="text-slider-item nx-scene">
+                            <div class="nx-wrap nx-cols">
+                                <p class="nx-lead">We set up AI learning labs at an elementary school in the community of Raíces, one of the most vulnerable in the State of Mexico. Claude, through the Anthropic API, answers children’s academic questions and reinforces their values education, supporting teachers, never replacing them.</p>
+                                <div class="nx-card nx-proteccion">
+                                    <h3>How we protect children</h3>
+                                    <ul class="nx-lista">
+                                        <li><strong>Supervision:</strong> a teacher is always present.</li>
+                                        <li><strong>Transparency:</strong> students know they are talking to an AI.</li>
+                                        <li><strong>Filters:</strong> limited topics and content filtered to the school curriculum.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 9. ECOSISTEMA (2 escenas fijas: título y maqueta con las 4 alianzas a la vista, unidas desde la capa de IA) -->
         <section id="ecosistema" class="sticky-sequence ecosistema-sequence spot-sequence" data-scene="0">
             <div class="snap-grid">
                 <div class="snap-point"></div><div class="snap-point"></div>
@@ -573,7 +684,37 @@
             </div>
         </section>
 
-        
+        <!-- 10. EQUIPO (2 escenas: título y 5 tarjetas con nombre y puesto, sin foto) -->
+        <section id="equipo" class="sticky-sequence simple-sequence nx-sequence equipo-sequence" data-scene="0">
+            <div class="snap-grid">
+                <div class="snap-point"></div><div class="snap-point"></div>
+            </div>
+            <div class="sticky-container">
+                <div class="seq-bg active" style="background-color: var(--bg-white);"></div>
+                <div class="seq-bg nx-bg"></div>
+
+                <div class="text-slider-mask">
+                    <div class="text-slider-track">
+                        <div class="text-slider-item">
+                            <p class="ia-kicker ia-kicker-dark">Team</p>
+                            <h2 class="edge-title text-dark">Experience that delivers</h2>
+                        </div>
+                        <div class="text-slider-item nx-scene">
+                            <div class="nx-wrap">
+                                <div class="nx-grid nx-grid-5">
+                                    <article class="nx-card nx-persona"><h3>Roberto P. Vertti</h3><p>Head of Business Development</p></article>
+                                    <article class="nx-card nx-persona"><h3>Raúl López</h3><p>CTO</p></article>
+                                    <article class="nx-card nx-persona"><h3>Jorge García</h3><p>Solutions Architect</p></article>
+                                    <article class="nx-card nx-persona"><h3>Raúl Cano</h3><p>PMO</p></article>
+                                    <article class="nx-card nx-persona"><h3>Mariana Zavala</h3><p>Junior Development Engineer</p></article>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
     </main>
 
     <!-- PIE DE PÁGINA: fijo detrás del contenido; se descubre al final del recorrido -->
@@ -588,7 +729,7 @@
                 <button type="button" class="cta-btn js-abrir-contacto footer-cta">Let's talk about your process</button>
             </div>
             <div class="footer-info footer-legal" style="margin-top: 30px;">
-                <p>Copyright © 2026 4ward corp. All rights reserved.</p>
+                <p>Copyright © 2026 4Ward Solutions, S.A. de C.V. All rights reserved.</p>
                 <p>Web design: <a href="https://crisswizart-links.carrd.co">CrissWizArt</a></p>
                 <p><a href="privacy-notice.html">Privacy notice</a> &middot; <a href="../" hreflang="es" lang="es" data-lang="es">Español</a></p>
             </div>
@@ -628,7 +769,7 @@
                 <input type="hidden" name="tiempo" value="">
                 <input type="hidden" name="idioma" value="en">
                 <p class="cf-aviso">4Ward Solutions, S.A. de C.V., located at Río San Joaquín 38, Col. Anáhuac, Mexico City, will use your data (name, company, email and, if provided, phone, industry and message) only to respond to and follow up on your request. We do not sell it or use it for marketing. You may limit its use or exercise your ARCO rights (access, rectification, cancellation and objection) at rvertti@4wardcorp.com. See the <a href="privacy-notice.html" target="_blank" rel="noopener">full privacy notice</a>.</p>
-                <label class="cf-acepta"><input type="checkbox" name="acepta" value="1" required> I have read the privacy notice and agree that 4Ward Solutions may process my data to handle my request.</label>
+                <label class="cf-acepta"><input type="checkbox" name="acepta" value="1" required> I have read the privacy notice and agree that 4Ward Solutions, S.A. de C.V. may process my data to handle my request.</label>
                 <p class="cf-estado" role="status" aria-live="polite"></p>
                 <button type="submit" class="cta-btn cf-enviar">Send</button>
             </form>

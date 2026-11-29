@@ -8,7 +8,7 @@
    3. Medidas de pantalla (screenH / sceneStep)
    4. Motores de escenas fijas
       4.1 makeSpotSequence  — puntos sobre imagen (Operaciones, Ecosistema)
-      4.2 makeSimpleSequence — fondos con fundido (Crecimiento)
+      4.2 makeSimpleSequence — fondos con fundido (Crecimiento, Claude, Casos, Impacto y Equipo)
       4.3 Escenas de Dilema, IA y Experiencia (en el scroll)
    5. Menú: estados al hacer scroll
    6. Regresar al inicio y saltar a una sección con fundido (logo, menú y botón ↑)
@@ -268,7 +268,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     /* ----------------------------------------------------------------------
-       4.2 ESCENAS SIMPLES (Crecimiento)
+       4.2 ESCENAS SIMPLES (Crecimiento, Claude, Casos, Impacto y Equipo)
        Un fondo por escena con fundido y contenido que sube una pantalla por escena.
        Escribe data-scene en la sección (el CSS lo usa para la entrada de las tarjetas).
        ---------------------------------------------------------------------- */
@@ -319,6 +319,9 @@ document.addEventListener('DOMContentLoaded', () => {
         ? makeSimpleSequence(sequenceSectionCrecimiento, document.getElementById('crecimiento-text-track')) : null;
     const operacionesScroll = sequenceSectionOperaciones ? makeSpotSequence(sequenceSectionOperaciones, operacionesTrack) : null;
     const ecosistemaScroll = sequenceSectionEcosistema ? makeSpotSequence(sequenceSectionEcosistema, ecosistemaTrack) : null;
+    // Claude, Casos, Impacto y Equipo: mismo motor que Crecimiento (clase .simple-sequence en la <section>; 2 escenas cada una)
+    const simplesScroll = Array.from(document.querySelectorAll('.simple-sequence'))
+        .map(sec => makeSimpleSequence(sec, sec.querySelector('.text-slider-track')));
 
     let escenaDilema = -1, escenaIA = -1, escenaPilares = -1;   // última escena aplicada a cada sección
     window.addEventListener('scroll', () => {
@@ -367,6 +370,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         }
 
+        simplesScroll.forEach(onScroll => onScroll(windowHeight));
         if (ecosistemaScroll) ecosistemaScroll(windowHeight);
     });
 
