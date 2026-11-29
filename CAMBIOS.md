@@ -15,7 +15,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). L
 
 ---
 
-## [20261128a] — 2026-11-28 · commit `PENDIENTE`
+## [20261128a] — 2026-11-28 · commit `0440419`
 
 ### Agregado
 - **Sección Claude** (`#claude`, después de IA): "Construido sobre Claude", texto, 3 tarjetas (Consultoría, Implementación, Operación), bloque "Formación" y nota "Claude es una marca de Anthropic, PBC.". El lugar para 3 insignias con enlace está listo en el HTML, oculto con `hidden` hasta tener las imágenes.
