@@ -15,13 +15,14 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). L
 
 ---
 
-## Sin publicar
+## [20261128a] — 2026-11-28 · commit `PENDIENTE`
 
 ### Agregado
 - **Sección Claude** (`#claude`, después de IA): "Construido sobre Claude", texto, 3 tarjetas (Consultoría, Implementación, Operación), bloque "Formación" y nota "Claude es una marca de Anthropic, PBC.". El lugar para 3 insignias con enlace está listo en el HTML, oculto con `hidden` hasta tener las imágenes.
 - **Sección Casos** (`#casos`): "Claude en producción", 3 clientes (Sistem, Zaresa, Engramex) con etiqueta "Cliente · nombre".
 - **Sección Impacto** (`#impacto`, después de Experiencia): "IA para la educación rural", texto y tarjeta "Cómo protegemos a los niños" (supervisión, transparencia, filtros). Sin fotos de niños ni nombre de la escuela.
 - **Sección Equipo** (`#equipo`, antes del pie): 5 tarjetas con nombre y puesto, sin foto.
+- En la escena de contenido de cada una, un título chico que repite el de la primera pantalla (`.nx-titulo`, como "Desarrollos 4ward" en IA).
 - Las 4 secciones usan el motor de Crecimiento (`makeSimpleSequence`, clase `.simple-sequence`): 2 escenas cada una, título sobre blanco y contenido sobre negro, con las tarjetas encendiéndose en ola. Paradas con Av Pág: de 24 a 32. Todo en español y en inglés.
 
 ### Cambiado

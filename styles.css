@@ -739,6 +739,8 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
 .nx-sequence { height: calc(var(--vh) * 200 + var(--extra)); }
 .nx-bg { background: radial-gradient(ellipse 80% 60% at 50% 110%, rgba(137,20,37,0.30) 0%, rgba(137,20,37,0) 70%), #000; background-size: cover; background-position: center; }
 .nx-scene { padding: 90px 5% 40px; }
+/* Título chico de la escena 1 (repite el de la escena 0, como "Desarrollos 4ward" en IA; aria-hidden para no leerlo dos veces) */
+.nx-titulo { width: 100%; max-width: 1400px; font-size: clamp(1.8rem, 3.2vw, 3rem); font-weight: 700; text-transform: uppercase; letter-spacing: -0.03em; line-height: 1; color: #fff; text-align: center; margin-bottom: calc(var(--vh) * 4); }
 .nx-wrap { width: 100%; max-width: 1400px; display: flex; flex-direction: column; gap: calc(var(--vh) * 3.4); }
 .nx-lead { color: #d6d6d6; font-size: clamp(1.05rem, 1.45vw, 1.3rem); line-height: 1.6; max-width: 1000px; }
 .nx-grid { display: grid; gap: 24px; }
@@ -786,7 +788,8 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
     .nx-cols { gap: 32px; }
 }
 @media (max-width: 768px) {
-    .nx-scene { padding: 76px 5% 24px; }
+    .nx-scene { padding: 84px 5% 16px; }
+    .nx-titulo { font-size: min(7vw, calc(var(--vh) * 3.6)); margin-bottom: calc(var(--vh) * 2); }
     .nx-wrap { gap: calc(var(--vh) * 1.8); }
     .nx-lead { font-size: min(0.92rem, calc(var(--vh) * 2.1)); line-height: 1.5; }
     .nx-grid { grid-template-columns: 1fr; gap: calc(var(--vh) * 1.4); }
@@ -809,6 +812,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
 }
 @media (min-width: 769px) and (max-height: 820px) {
     .nx-scene { padding-top: 84px; padding-bottom: 24px; }
+    .nx-titulo { font-size: clamp(1.6rem, 2.6vw, 2.4rem); margin-bottom: calc(var(--vh) * 3); }
     .nx-wrap { gap: calc(var(--vh) * 2.6); }
     .nx-lead { font-size: 1.02rem; line-height: 1.5; }
     .nx-card { padding: 26px 26px; }
@@ -819,8 +823,9 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
     .nx-lista li::before { top: calc(6px + 0.55em); }
     .nx-formacion p { font-size: 0.9rem; }
 }
-@media (max-width: 768px) and (max-height: 720px) {
-    /* Celular bajo (tipo iPhone SE): Claude es la escena más larga (texto, 3 tarjetas, formación y nota) */
+@media (max-width: 768px) and (max-height: 800px) {
+    /* Celular bajo (iPhone SE; también iPhone grande con las barras de Chrome, ~428×745): Claude es la escena más larga (título, texto, 3 tarjetas, formación y nota) */
+    .nx-titulo { font-size: min(6.4vw, calc(var(--vh) * 3.2)); margin-bottom: calc(var(--vh) * 1.4); }
     .nx-wrap { gap: calc(var(--vh) * 1.3); }
     .nx-lead { font-size: min(0.82rem, calc(var(--vh) * 1.9)); line-height: 1.42; }
     .nx-grid { gap: calc(var(--vh) * 1.1); }
@@ -833,6 +838,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
 }
 @media (min-width: 769px) and (max-height: 620px) {
     .nx-scene { padding-top: 76px; padding-bottom: 14px; }
+    .nx-titulo { font-size: 1.5rem; margin-bottom: calc(var(--vh) * 2.2); }
     .nx-wrap { gap: calc(var(--vh) * 2.2); }
     .nx-lead { font-size: 0.92rem; }
     .nx-card { padding: 18px 22px; border-radius: 18px; }
