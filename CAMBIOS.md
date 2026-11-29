@@ -15,7 +15,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). L
 
 ---
 
-## [20261128c] — 2026-11-28 · commit `PENDIENTE`
+## [20261128c] — 2026-11-28 · commit `ad86f1c`
 
 ### Agregado
 - **Fondos de Claude, Casos e Impacto** (escena de tarjetas): renders low-key de cristal con acento vino (`img/claude-bg.jpg`, `casos-bg.jpg`, `impacto-bg.jpg`, 1536×1024, ≤ 115 KB, sin metadatos), oscurecidos al 50 %. En celular la imagen va completa a lo ancho, abajo (no hay versión vertical).
