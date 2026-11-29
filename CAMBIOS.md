@@ -15,6 +15,17 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). L
 
 ---
 
+## Sin publicar
+
+### Agregado
+- **Fondos de Claude, Casos e Impacto** (escena de tarjetas): renders low-key de cristal con acento vino (`img/claude-bg.jpg`, `casos-bg.jpg`, `impacto-bg.jpg`, 1536×1024, ≤ 115 KB, sin metadatos), oscurecidos al 50 %. En celular la imagen va completa a lo ancho, abajo (no hay versión vertical).
+- **Insignias de Claude Academy** (sección Claude, bloque Formación): 3 enlaces de verificación (Claude 101, Claude Code, Claude Cowork) que abren `academy.claude.com/verify/…`. Sin imagen, porque las insignias oficiales llevan el logotipo de Claude. En celular, solo el nombre y la flecha, en un renglón.
+
+### Cambiado
+- La compactación de las 4 secciones en celular aplica hasta 860 px de alto (antes 800), para que Claude con las insignias quepa en 390×844.
+
+---
+
 ## [20261128b] — 2026-11-28 · commit `7a9e4af`
 
 ### Agregado

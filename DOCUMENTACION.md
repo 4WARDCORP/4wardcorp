@@ -67,7 +67,7 @@ Todas las alturas de sección son `calc(var(--vh) * N + var(--extra))`. **Parada
 | Operaciones | 1 Mapa `dominio.jpg` con las 4 regiones a la vista (Norte, Bajío, Centro y Sur), rutas desde Centro y 4 tarjetas |
 | Crecimiento | 1 Tres tarjetas: Representación Comercial (c1), Integración de Soluciones (c2), Comercialización Tech (c3) |
 | IA | 1 Introducción (ia-hero) · 2 Diagrama "Cómo trabaja la IA en tu día a día" · 3 Seis frentes en una pantalla (6 tarjetas con ícono, imagen ia-01…ia-06 y 3 viñetas) · 4 Desarrollos 4ward · 5 Nuestro proceso es simple (con el botón del formulario) |
-| Claude | 1 Texto, 3 tarjetas con contador (Consultoría, Implementación, Operación), bloque "Formación" (con lugar para 3 insignias, oculto) y nota de marca "Claude es una marca de Anthropic, PBC." |
+| Claude | 1 Texto, 3 tarjetas con contador (Consultoría, Implementación, Operación), bloque "Formación" con 3 enlaces de verificación de Claude Academy (`.nx-insignia`, sin imagen: las oficiales llevan el logotipo de Claude) y nota de marca "Claude es una marca de Anthropic, PBC." |
 | Casos | 1 Tres tarjetas de clientes con etiqueta "Cliente · nombre" (Sistem, Zaresa, Engramex) |
 | Experiencia | 1 Movilidad · SICE (p1) · 2 Suministro · Vista Alegre (p2) · 3 Seguridad · NUCTECH (p3) · 4 Conectividad · ENTELAR (p4) |
 | Impacto | 1 Texto (laboratorios de IA en una primaria rural) y tarjeta "Cómo protegemos a los niños" con 4 viñetas (supervisión, transparencia, filtros y cumplimiento legal). Sin fotos de niños ni nombre de la escuela |
@@ -253,7 +253,7 @@ Otros colores que se repiten sin variable: `#a51a2e` (vino al pasar el cursor), 
 | Operaciones / Ecosistema | `.op-stage`, `.eco-stage`, `.eco-img`, `.op-shade`, `.op-spots`, `.op-spot`, `.eco-dot`, `.op-name`, `.op-card`, `.op-num`, `.op-side-r/-l/-b`, `.op-cap`, `.op-hub` (Centro, origen de las rutas), `.op-routes`, `.op-route`, `.op-list` (lista del celular), `.eco-ia-label` (etiqueta "Capa de IA"), `.eco-lines`, `.eco-card`, `.eco-card-ia`, `.c-tl/-tr/-bl/-br`, `.spot-extra` (punto sin nombre), `.spot-core` (cubo de IA) |
 | Crecimiento | `.crec-scene`, `.crec-b-grid`, `.crec-b-card` |
 | IA | `.ia-kicker`(`-dark`), `.ia-num`, `.ia-intro`, `.ia-intro-sub`, `.ia-overlay`, seis frentes: `.ia-frentes`, `.ia-frentes-bg`, `.ia-frentes-grid`, `.ia-frente`, `.ia-frente-ico`; diagrama: `.ia-diag`, `.ia-diag-bg`, `.diag-flow`, `.flow-step`(`.is-core`), `.flow-conn`, `.flow-ico`, `.flow-num`, `.ia-diag-msg`; escenas 4–5: `.casos-item`, `.casos-bg`, `.casos-bg-2`, `.ia-cases`, `.v-a`, `.ia-case`, `.ia-case-ico`, `.ia-process-block`, `.ia-process-img`, `.ia-process-content`, `.ia-steps`, `.ia-step`, `.role`, `.role-client`, `.role-4w`, `.role-txt` (texto del paso: en el HTML empieza en minúscula para que se lea "Tú nos cuentas…"; en pantalla `::first-letter` lo pone en mayúscula), `.proceso-cta` |
-| Claude, Casos, Impacto y Equipo | `.simple-sequence` (motor), `.nx-sequence`, `.nx-bg`, `.nx-scene`, `.nx-titulo`, `.nx-wrap`, `.nx-lead`, `.nx-grid`(`-3`, `-5`), `.nx-card`, `.nx-formacion`, `.nx-insignias` (oculto con `hidden` hasta tener las imágenes), `.nx-nota`, `.nx-cols`, `.nx-proteccion`, `.nx-lista`, `.nx-persona` |
+| Claude, Casos, Impacto y Equipo | `.simple-sequence` (motor), `.nx-sequence`, `.nx-bg`, `.nx-scene`, `.nx-titulo`, `.nx-wrap`, `.nx-lead`, `.nx-grid`(`-3`, `-5`), `.nx-card`, `.nx-formacion`, `.nx-insignias`, `.nx-insignia`, `.nx-verif`, `.nx-verif-txt` (se oculta en celular), `.nx-nota`, `.nx-cols`, `.nx-proteccion`, `.nx-lista`, `.nx-persona` |
 | Experiencia | `.pilares-mobile-view`, `.pilares-desktop-view`, `.quadrant-card`(`.is-in`), `.q-top-left/-right`, `.q-bottom-left/-right`, `.quadrant-content`, `.ally-tag`, `.sector-title`, `.sector-title-m`, `.z-background` |
 | Pie | `.footer-reveal`, `.footer-content`, `.footer-info`, `.footer-contact`, `.footer-legal`, `.footer-cta` |
 | Botón general | `.cta-btn` (vino con flecha →) |
@@ -394,6 +394,7 @@ Optimización usada: 1280×800 o 1536×1024 (horizontal), 1024×1536 (vertical),
 | `ia-proceso.jpg` | IA, escena 5 (en `styles.css`) | — |
 | `p1`–`p4.jpg` | Experiencia, sectores 1–4 | Foto real |
 | `ecosistema.jpg` / `ecosistemav.jpg` | Ecosistema (escritorio / celular) | Render oscuro de cristal con acento vino |
+| `claude-bg.jpg`, `casos-bg.jpg`, `impacto-bg.jpg` | Claude, Casos e Impacto, escena 1 (en `styles.css` §10b, oscurecidas al 50 %; en celular, completas a lo ancho abajo) | Render oscuro de cristal con acento vino |
 | `logo.png` / `logoc.png` | Menú (a color / blanco) | — |
 | `favicon.png`, `apple-touch-icon.png` | Ícono de la pestaña / del iPhone | — |
 | `icon.png` | **Sin uso** (§12) | — |
