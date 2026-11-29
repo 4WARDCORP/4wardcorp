@@ -70,7 +70,7 @@ Todas las alturas de sección son `calc(var(--vh) * N + var(--extra))`. **Parada
 | Claude | 1 Texto, 3 tarjetas con contador (Consultoría, Implementación, Operación), bloque "Formación" (con lugar para 3 insignias, oculto) y nota de marca "Claude es una marca de Anthropic, PBC." |
 | Casos | 1 Tres tarjetas de clientes con etiqueta "Cliente · nombre" (Sistem, Zaresa, Engramex) |
 | Experiencia | 1 Movilidad · SICE (p1) · 2 Suministro · Vista Alegre (p2) · 3 Seguridad · NUCTECH (p3) · 4 Conectividad · ENTELAR (p4) |
-| Impacto | 1 Texto (laboratorios de IA en una primaria rural) y tarjeta "Cómo protegemos a los niños" con 3 viñetas. Sin fotos de niños ni nombre de la escuela |
+| Impacto | 1 Texto (laboratorios de IA en una primaria rural) y tarjeta "Cómo protegemos a los niños" con 4 viñetas (supervisión, transparencia, filtros y cumplimiento legal). Sin fotos de niños ni nombre de la escuela |
 | Equipo | 1 Cinco tarjetas con nombre y puesto, sin foto |
 | Ecosistema | 1 Maqueta `ecosistema.jpg` con todo a la vista: Capa de IA (cubo central, origen de las rutas), SICE, Vista Alegre, NUCTECH (2 puntos: puerto y tren) y ENTELAR, con sus 4 tarjetas |
 

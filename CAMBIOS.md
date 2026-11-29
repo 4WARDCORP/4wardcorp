@@ -15,6 +15,13 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). L
 
 ---
 
+## Sin publicar
+
+### Agregado
+- **Impacto, "Cómo protegemos a los niños":** cuarta viñeta "Cumplimiento: operamos conforme a la legislación mexicana de protección de niñas, niños y adolescentes y de datos personales." (en inglés, "Compliance: …"). Confirmada por 4ward.
+
+---
+
 ## [20261128a] — 2026-11-28 · commit `0440419`
 
 ### Agregado
